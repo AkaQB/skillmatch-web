@@ -1,0 +1,70 @@
+[
+    {
+        "id": 1,
+        "empresa": "Empresa X",
+        "cargo": "Desenvolvedor Front-end",
+        "area": "Front-end",
+        "senioridade": "Júnior",
+        "requisitos": ["HTML5", "CSS3", "JavaScript", "React"],
+        "salario": "R$ 3.500,00",
+        "modalidade": "Remoto",
+        "experienciaMinimaAnos": 0
+    },
+    {
+        "id": 2,
+        "empresa": "Empresa Y",
+        "cargo": "Front-end Developer Jr",
+        "area": "Front-end",
+        "senioridade": "Pleno",
+        "requisitos": ["HTML5", "CSS3", "JavaScript", "React", "tailwind CSS", "Git"],
+        "salario": "R$ 4.000,00",
+        "modalidade": "Híbrido",
+        "experienciaMinimaAnos": 0.5
+    },
+    {
+        "id": 3,
+        "empresa": "Empresa Z",
+        "cargo": "Engenheiro de Dados",
+        "area": "Data Science",
+        "senioridade": "Sênior",
+        "requisitos": ["Python", "SQL", "ETL", "Big Data"],
+        "salario": "R$ 8.000,00",
+        "modalidade": "Presencial",
+        "experienciaMinimaAnos": 5
+    },
+    {
+        "id": 4,
+        "empresa": "Pixel Lab",
+        "cargo": "Estagiário de Front-end",
+        "area": "Front-end",
+        "senioridade": "Estágio",
+        "requisitos": ["HTML5", "CSS3", "JavaScript", "Git"],
+        "salario": "R$ 1.800,00",
+        "modalidade": "Remoto",
+        "experienciaMinimaAnos": 0
+
+},
+    {
+        "id": 5,
+        "empresa": "Nuvem Tech",
+        "cargo": "Desenvolvedor Full stack Júnior",
+        "area": "Full stack",
+        "senioridade": "Júnior",
+        "requisitos": ["JavaScript", "Node.js", "SQL", "Git", "React"],
+        "salario": "R$ 5.500,00",
+        "modalidade": "Híbrido",
+        "experienciaMinimaAnos": 1
+    },
+
+    {
+        "id": 6,
+        "empresa": "Acessa Web",
+        "cargo": "Desenvolvedor de Interfaces Acess",
+        "area": "Front-end",
+        "senioridade": "Júnior",
+        "requisitos": ["HTML5", "CSS3", "JavaScript", "React", "Acessibilidade Web", "figma"],
+        "salario": "R$ 5.500,00",
+        "modalidade": "Remoto",
+        "experienciaMinimaAnos": 0.5
+    }
+]
