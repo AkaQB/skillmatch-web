@@ -1,0 +1,1 @@
+const normalizar = texto.trim().toLowerCase();
