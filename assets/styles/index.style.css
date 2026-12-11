@@ -1,0 +1,95 @@
+/* ---------- 1. Variáveis, reset e base ---------- */
+:root {
+    --cor-primaria: #2f6f4e;
+    --cor-primaria-escura: #24563c;
+    --cor-fundo: #f4f7f5;
+    --cor-superficie: #ffffff;
+    --cor-texto: #1f2a24;
+    --cor-texto-suave: #55625a;
+    --cor-borda: #d5ddd8;
+    --cor-alta: #1e7a46;
+    --cor-media: #8a5d00;
+    --cor-baixa: #b3261e;
+    --cor-foco: #f2b705;
+    --raio: 0.75rem;
+    --sombra: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 2px;
+}
+
+/* ---------- 2. Cabeçalho e menu ---------- */
+.cabecalho {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+}
+
+.cabecalho__marca {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.cabecalho h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw + 1rem, 2.5rem);
+    line-height: 1.1;
+}
+
+.cabecalho__slogan {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu a {
+    display: inline-block;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 0.5rem;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
