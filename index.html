@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillMatch</title>
+    <meta name="description" content="SkillMatch é uma plataforma inovadora que conecta profissionais qualificados com oportunidades de trabalho ideais, facilitando o processo de recrutamento e seleção.">
+
+    <link rel= "icon" href="./assets/img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/css/index.style.css"> 
+
+
+    <!-- Ponto de entrada em módulo ES (RF15) -->
+     <script type="module" src="./assets/scripts/main.js"></script>
+</head>
+<body>
+    <header class= "cabecalho">
+        <div class= "cabecalho__logo">
+            
+ <!-- Imagem INFORMATIVA: o alt descreve o que ela comunica -->
+            <img src="./assets/img/logo.svg" alt="Logo da SkillMatch" width="40" height="48">
+            <div>
+                <h1>SkillMatch</h1>
+                <p class="cabecalho__slogan"> Descubra quais Vagas combinam com você!</p>
+            </div>
+        </div>
+        <nav arial-label="Navegação principal">
+
+
+<!-- Conteúdo da navegação -->
+              <ul class="cabecalho__menu">
+                <li><a href="#perfil">Perfil</a></li>
+                <li><a href="#resultados">Funcionalidades</a></li>
+                </ul>
+            </nav>
+    </header>
+     <main>
+<section id="perfil" class="perfil" arial-labelledby="titulo-perfil">
+    <p>Preencha suas informações para encontrar as melhores oportunidades</p>
+
+<!-- novalidate: a validação será feita por nós, em JavaScript (RF10) -->
+<form id="form-perfil" class="formulario" novalidate>
+
+    <div class="campo">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" required>
+        <p class="erro" id="erro-nome"></p>
+    </div>
+    <div class="campo">
+                    <label for="area">Área de interesse</label>
+                    <select id="area" name="area">
+                        <option value="">Selecione uma área</option>
+                        <option value="Front-end">Front-end</option>
+                        <option value="Back-end">Back-end</option>
+                        <option value="Full Stack">Full Stack</option>
+                    </select>
+                    <p class="erro" id="erro-area"></p>
+                </div>
+
+         <div class="campo">
+                    <label for="habilidades">Habilidades *</label>
+                    <input type="text" id="habilidades" name="habilidades"
+                           placeholder="Ex.: HTML5, CSS3, JavaScript, Git"
+                           required aria-describedby="dica-habilidades erro-habilidades">
+                    <p class="campo__dica" id="dica-habilidades">Separe as habilidades por vírgula.</p>
+                    <p class="campo__erro" id="erro-habilidades"></p>
+                </div>   
+                <button type="submit" class="botao">Analisar compatibilidade</button>
+            </form>
+        </section>
+
+        <section id="resultados" class="resultados" arial-labelledby="titulo-resultados">
+            <h2 id="titulo-resultados">Vagas compatíveis</h2>
+            <p>Confira as oportunidades que combinam com você!</p>
+
+            <!-- Mensagens de estado: carregando / vazio / erro (RF13) -->
+             <p id="status" class="status" role="status" aria-live="polite"> 
+                Preencha seu perfil para ver as vagas compatíveis.
+             </p>
+<!-- Destaque da vaga mais compatível + recomendação (gerado por JS) -->
+            <article id="melhor-vaga" class="melhor-vaga" hidden></article>
+
+            <!-- Os cards de vaga são criados por JavaScript (RF11) — NÃO escrever à mão -->
+            <div id="lista-vagas" class="lista-vagas"></div>
+        </div>
+         </section>
+         <footer class="rodape">
+            <p>&copy;2026 SkillMatch. Todos os direitos reservados. Desenvolvido por Manuel Garcia.</p>
+        </body>
+        </main>
+        </html>
