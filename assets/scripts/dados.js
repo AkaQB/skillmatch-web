@@ -1,9 +1,18 @@
+// =====================================================================
 // dados.js — Camada de DADOS do SkillMatch
+// Busca as vagas (fetch) e guarda o perfil (localStorage).
+// Aqui NÃO existe DOM nem regra de negócio. (dados = dados/persistência)
+// =====================================================================
+
 // O caminho do fetch é relativo à PÁGINA (index.html), não a este arquivo
+const URL_VAGAS = "./assets/dados/vagas.json";
 
-const URL_VAGAS = "./assets/data/vagas.json";
-
+// ---------------------------------------------------------------------
 // RF13 — Busca as vagas com fetch + async/await.
+// Se a rede falhar ou o arquivo não existir, LANÇA um erro.
+// Quem chamar esta função (main.js) trata o erro com try/catch
+// e mostra os 3 estados: carregando / vazio / erro.
+// ---------------------------------------------------------------------
 export async function buscarVagas() {
     const resposta = await fetch(URL_VAGAS);
 
@@ -22,6 +31,7 @@ export async function buscarVagas() {
     return dados;
 }
 
+// ---------------------------------------------------------------------
 // RF14 — Persistência com localStorage.
 // O localStorage só guarda TEXTO, por isso usamos JSON.stringify/parse.
 // Segurança: guardamos só o perfil público — NUNCA senha, token ou CPF.
