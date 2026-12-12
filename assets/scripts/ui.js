@@ -168,3 +168,32 @@ function criarCard(resultado) {
     }
     return card;
 }
+// ---------- 5. Destaque da melhor vaga + renderização completa ----------
+function mostrarMelhorVaga(melhor, recomendacao, numeroAnalise, candidato) {
+    areaMelhorVaga.replaceChildren();
+    areaMelhorVaga.append(criarElemento("h3", "", "⭐ Vaga mais compatível"));
+    areaMelhorVaga.append(criarElemento("p", "",
+        `${melhor.vaga.obterRotulo()} — ${melhor.percentual}% (${melhor.classificacao})`));
+    areaMelhorVaga.append(criarElemento("p", "", recomendacao));
+    areaMelhorVaga.append(criarElemento("p", "card-vaga__info",
+        `Análise nº ${numeroAnalise} · ${candidato.nome} · ${candidato.experienciaAnos} ano(s) de experiência`));
+    areaMelhorVaga.hidden = false;
+}
+
+export function renderizarResultados({ resultados, melhor, recomendacao, numeroAnalise }, candidato) {
+    listaVagas.replaceChildren();
+
+    if (resultados.length === 0) {
+        areaMelhorVaga.hidden = true;
+        mostrarStatus("Nada encontrado: nenhuma vaga para analisar.", "vazio");
+        return;
+    }
+
+    mostrarMelhorVaga(melhor, recomendacao, numeroAnalise, candidato);
+
+    // Ordena do mais compatível para o menos compatível (cópia com [...])
+    const ordenados = [...resultados].sort((a, b) => b.percentual - a.percentual);
+    ordenados.forEach((resultado) => listaVagas.append(criarCard(resultado)));
+
+    mostrarStatus(`${resultados.length} vagas analisadas para ${candidato.nome}.`);
+}
