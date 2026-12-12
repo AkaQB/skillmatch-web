@@ -108,3 +108,63 @@ export function aoEnviarFormulario(callback) {
     // Apaga o erro do campo assim que o usuário volta a digitar
     formulario.addEventListener("input", (evento) => limparErro(evento.target));
 }
+
+// ---------- 3. Mensagens de estado (RF13) ----------
+export function mostrarStatus(mensagem, tipo) {
+    areaStatus.textContent = mensagem;
+    areaStatus.className = "status";
+    if (tipo) {
+        areaStatus.classList.add(`status--${tipo}`);
+    }
+}
+
+// ---------- 4. Cards de vaga (RF11) ----------
+const classesDaEtiqueta = { Alta: "alta", "Média": "media", Baixa: "baixa" };
+
+function formatarSalario(valor) {
+    return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+function criarListaHabilidades(titulo, habilidades, classe) {
+    const bloco = criarElemento("div");
+    bloco.append(criarElemento("p", "card-vaga__info", titulo));
+
+    const lista = criarElemento("ul", "lista-habilidades");
+    if (habilidades.length === 0) {
+        lista.append(criarElemento("li", "habilidade", "nenhuma"));
+    }
+    habilidades.forEach((habilidade) => {
+        lista.append(criarElemento("li", `habilidade ${classe}`, habilidade));
+    });
+    bloco.append(lista);
+    return bloco;
+}
+
+function criarCard(resultado) {
+    const { vaga, percentual, classificacao, encontradas, faltantes, atendeExperiencia } = resultado;
+
+    const card = criarElemento("article", "card-vaga");
+    card.append(criarElemento("h3", "", vaga.obterRotulo()));
+    card.append(criarElemento("p", "card-vaga__info",
+        `${vaga.empresa} · ${vaga.modalidade} · ${formatarSalario(vaga.salario)}`));
+
+    const etiqueta = criarElemento("span", "etiqueta", `${classificacao} · ${percentual}%`);
+    etiqueta.classList.add(`etiqueta--${classesDaEtiqueta[classificacao]}`);
+    card.append(etiqueta);
+
+    const barra = criarElemento("div", "barra");
+    barra.setAttribute("aria-hidden", "true");
+    const preenchimento = criarElemento("div", "barra__preenchimento");
+    preenchimento.style.width = `${percentual}%`;
+    barra.append(preenchimento);
+    card.append(barra);
+
+    card.append(criarListaHabilidades("Habilidades encontradas:", encontradas, "habilidade--ok"));
+    card.append(criarListaHabilidades("Habilidades faltantes:", faltantes, "habilidade--falta"));
+
+    if (!atendeExperiencia) {
+        card.append(criarElemento("p", "card-vaga__info",
+            `Exige ${vaga.experienciaMinimaAnos} ano(s) de experiência.`));
+    }
+    return card;
+}
