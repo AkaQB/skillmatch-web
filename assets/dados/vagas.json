@@ -6,7 +6,7 @@
         "area": "Front-end",
         "senioridade": "Júnior",
         "requisitos": ["HTML5", "CSS3", "JavaScript", "React"],
-        "salario": "R$ 3.500,00",
+        "salario": 3500,
         "modalidade": "Remoto",
         "experienciaMinimaAnos": 0
     },
@@ -15,9 +15,9 @@
         "empresa": "Empresa Y",
         "cargo": "Front-end Developer Jr",
         "area": "Front-end",
-        "senioridade": "Pleno",
-        "requisitos": ["HTML5", "CSS3", "JavaScript", "React", "tailwind CSS", "Git"],
-        "salario": "R$ 4.000,00",
+        "senioridade": "Júnior",
+        "requisitos": ["HTML5", "CSS3", "JavaScript", "React", "Tailwind CSS", "Git"],
+        "salario": 4000,
         "modalidade": "Híbrido",
         "experienciaMinimaAnos": 0.5
     },
@@ -26,9 +26,8 @@
         "empresa": "Empresa Z",
         "cargo": "Engenheiro de Dados",
         "area": "Data Science",
-        "senioridade": "Sênior",
         "requisitos": ["Python", "SQL", "ETL", "Big Data"],
-        "salario": "R$ 8.000,00",
+        "salario": 8000,
         "modalidade": "Presencial",
         "experienciaMinimaAnos": 5
     },
@@ -39,31 +38,28 @@
         "area": "Front-end",
         "senioridade": "Estágio",
         "requisitos": ["HTML5", "CSS3", "JavaScript", "Git"],
-        "salario": "R$ 1.800,00",
+        "salario": 1800,
         "modalidade": "Remoto",
         "experienciaMinimaAnos": 0
-
-},
+    },
     {
         "id": 5,
         "empresa": "Nuvem Tech",
-        "cargo": "Desenvolvedor Full stack Júnior",
-        "area": "Full stack",
-        "senioridade": "Júnior",
+        "cargo": "Desenvolvedor Full Stack Júnior",
+        "area": "Full Stack",
         "requisitos": ["JavaScript", "Node.js", "SQL", "Git", "React"],
-        "salario": "R$ 5.500,00",
+        "salario": 5500,
         "modalidade": "Híbrido",
         "experienciaMinimaAnos": 1
     },
-
     {
         "id": 6,
         "empresa": "Acessa Web",
-        "cargo": "Desenvolvedor de Interfaces Acess",
+        "cargo": "Desenvolvedor de Interfaces Acessíveis",
         "area": "Front-end",
         "senioridade": "Júnior",
-        "requisitos": ["HTML5", "CSS3", "JavaScript", "React", "Acessibilidade Web", "figma"],
-        "salario": "R$ 5.500,00",
+        "requisitos": ["HTML5", "CSS3", "JavaScript", "React", "Acessibilidade Web", "Figma"],
+        "salario": 5500,
         "modalidade": "Remoto",
         "experienciaMinimaAnos": 0.5
     }
